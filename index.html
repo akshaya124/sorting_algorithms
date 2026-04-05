@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Sorting Visualizer</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      background: #0f172a;
+      color: white;
+      font-family: 'Inter', sans-serif;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      color: #38bdf8;
+      text-shadow: 0 0 10px #38bdf8;
+    }
+
+    button {
+      padding: 10px;
+      margin: 5px;
+      border: none;
+      border-radius: 8px;
+      background: #1e293b;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #38bdf8;
+      color: black;
+    }
+
+    #bars {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      height: 300px;
+      background: #020617;
+      margin-top: 20px;
+    }
+
+    .bar {
+      width: 40px;
+      margin: 5px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      font-size: 12px;
+      border-radius: 5px;
+      transition: 0.4s;
+    }
+
+    #info, #explanation {
+      margin-top: 10px;
+      padding: 10px;
+      background: #1e293b;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🚀 Sorting Visualizer</h1>
+
+<button onclick="setAlgorithm('bubble')">Bubble</button>
+<button onclick="setAlgorithm('selection')">Selection</button>
+<button onclick="setAlgorithm('insertion')">Insertion</button>
+
+<button onclick="generateArray()">🎲 New Array</button>
+
+<br>
+
+<button onclick="prevStep()">⏮ Prev</button>
+<button onclick="nextStep()">▶ Next</button>
+<button onclick="autoPlay()">⚡ Auto</button>
+
+<br><br>
+
+Speed:
+<input type="range" min="100" max="1000" value="500" onchange="changeSpeed(this.value)">
+
+<div id="bars"></div>
+
+<div id="info"></div>
+<div id="explanation"></div>
+<div id="stepCount"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
