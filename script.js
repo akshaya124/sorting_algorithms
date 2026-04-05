@@ -1,220 +1,264 @@
 
-// =====================
-// GLOBAL VARIABLES
-// =====================
-let array = [];
-let steps = [];
-let currentStep = 0;
-let speed = 500;
-let currentAlgo = "bubble";
+let array = [], steps = [], currentStep = 0, speed = 500;
 
-// =====================
-// GENERATE ARRAY
-// =====================
+// ================= ARRAY =================
 function generateArray() {
-    array = [];
-    for (let i = 0; i < 8; i++) {
-        array.push(Math.floor(Math.random() * 100) + 1);
-    }
-
+    array = Array.from({length: 8}, () => Math.floor(Math.random()*100)+1);
     steps = [];
     currentStep = 0;
-
-    drawBars({ array: array, active: [], type: "" });
-
-    document.getElementById("explanation").innerHTML = "🎲 New array generated!";
+    drawBars({array, active:[], type:""});
 }
 
-// =====================
-// DRAW BARS
-// =====================
-function drawBars(step) {
+// ================= DRAW =================
+function drawBars(step){
     let container = document.getElementById("bars");
     container.innerHTML = "";
 
-    step.array.forEach((value, index) => {
-        let bar = document.createElement("div");
-        bar.classList.add("bar");
-        bar.style.height = value * 3 + "px";
-        bar.style.background = "#38bdf8";
+    step.array.forEach((val,i)=>{
+        let bar=document.createElement("div");
+        bar.className="bar";
+        bar.style.height=val*3+"px";
+        bar.style.background="#38bdf8";
 
-        if (step.active && step.active.includes(index)) {
-            if (step.type === "compare") bar.style.background = "yellow";
-            if (step.type === "swap") bar.style.background = "red";
-            if (step.type === "noswap") bar.style.background = "#3b82f6";
-            if (step.type === "shift") bar.style.background = "orange";
-            if (step.type === "insert") bar.style.background = "purple";
-            if (step.type === "select") bar.style.background = "#facc15";
+        if(step.active?.includes(i)){
+            if(step.type==="compare") bar.style.background="yellow";
+            if(step.type==="swap") bar.style.background="red";
+            if(step.type==="shift") bar.style.background="orange";
+            if(step.type==="insert") bar.style.background="purple";
         }
 
-        if (step.type === "sorted") bar.style.background = "green";
-
-        let label = document.createElement("span");
-        label.innerText = value;
-        bar.appendChild(label);
-
+        bar.innerText=val;
         container.appendChild(bar);
     });
 
-    let explanation = document.getElementById("explanation");
-
-    if (step.type === "compare") {
-        let [a, b] = step.values;
-        explanation.innerHTML = `🔍 Comparing ${a} and ${b}`;
-    }
-    if (step.type === "swap") {
-        let [a, b] = step.values;
-        explanation.innerHTML = `🔄 ${a} > ${b} → Swapping`;
-    }
-    if (step.type === "noswap") {
-        let [a, b] = step.values;
-        explanation.innerHTML = `✅ ${a} ≤ ${b} → No swap`;
-    }
-    if (step.type === "select") {
-        explanation.innerHTML = `📌 Selecting ${step.values[0]} as key/min`;
-    }
-    if (step.type === "shift") {
-        let [a, b] = step.values;
-        explanation.innerHTML = `➡️ ${a} > ${b} → Shifting`;
-    }
-    if (step.type === "insert") {
-        explanation.innerHTML = `✅ Inserted ${step.values[0]} at correct position`;
-    }
-    if (step.type === "sorted") {
-        explanation.innerHTML = `🟢 Element is now in correct position`;
-    }
-
-    document.getElementById("stepCount").innerHTML =
-        `Step: ${currentStep} / ${steps.length}`;
+    explain(step);
+    document.getElementById("stepCount").innerText=`Step ${currentStep}/${steps.length}`;
 }
 
-// =====================
-// BUBBLE SORT
-// =====================
-function bubbleSteps(arr) {
-    let temp = [...arr];
-    steps = [];
+// ================= EXPLANATION =================
+function explain(step){
+    let e=document.getElementById("explanation");
+    if(!step.values) return;
 
-    for (let i = 0; i < temp.length; i++) {
-        for (let j = 0; j < temp.length - i - 1; j++) {
+    let [a,b]=step.values;
+    if(step.type==="compare") e.innerText=`Comparing ${a} & ${b}`;
+    if(step.type==="swap") e.innerText=`${a} > ${b} → swapping`;
+    if(step.type==="shift") e.innerText=`Shifting ${a}`;
+    if(step.type==="insert") e.innerText=`Inserted ${a}`;
+}
 
-            let a = temp[j], b = temp[j + 1];
-
-            steps.push({ array: [...temp], active: [j, j + 1], type: "compare", values: [a, b] });
-
-            if (a > b) {
-                [temp[j], temp[j + 1]] = [temp[j + 1], temp[j]];
-                steps.push({ array: [...temp], active: [j, j + 1], type: "swap", values: [a, b] });
-            } else {
-                steps.push({ array: [...temp], active: [j, j + 1], type: "noswap", values: [a, b] });
+// ================= BUBBLE =================
+function bubbleSteps(arr){
+    let t=[...arr]; steps=[];
+    for(let i=0;i<t.length;i++){
+        for(let j=0;j<t.length-i-1;j++){
+            steps.push({array:[...t],active:[j,j+1],type:"compare",values:[t[j],t[j+1]]});
+            if(t[j]>t[j+1]){
+                [t[j],t[j+1]]=[t[j+1],t[j]];
+                steps.push({array:[...t],active:[j,j+1],type:"swap",values:[t[j],t[j+1]]});
             }
         }
-
-        steps.push({ array: [...temp], active: [temp.length - i - 1], type: "sorted" });
     }
 }
 
-// =====================
-// SELECTION SORT
-// =====================
-function selectionSteps(arr) {
-    let temp = [...arr];
-    steps = [];
-
-    for (let i = 0; i < temp.length; i++) {
-        let min = i;
-
-        steps.push({ array: [...temp], active: [i], type: "select", values: [temp[i]] });
-
-        for (let j = i + 1; j < temp.length; j++) {
-
-            steps.push({ array: [...temp], active: [j, min], type: "compare", values: [temp[j], temp[min]] });
-
-            if (temp[j] < temp[min]) {
-                min = j;
-                steps.push({ array: [...temp], active: [min], type: "select", values: [temp[min]] });
-            }
+// ================= SELECTION =================
+function selectionSteps(arr){
+    let t=[...arr]; steps=[];
+    for(let i=0;i<t.length;i++){
+        let min=i;
+        for(let j=i+1;j<t.length;j++){
+            steps.push({array:[...t],active:[j,min],type:"compare",values:[t[j],t[min]]});
+            if(t[j]<t[min]) min=j;
         }
-
-        [temp[i], temp[min]] = [temp[min], temp[i]];
-
-        steps.push({ array: [...temp], active: [i, min], type: "swap", values: [temp[i], temp[min]] });
+        [t[i],t[min]]=[t[min],t[i]];
+        steps.push({array:[...t],active:[i,min],type:"swap",values:[t[i],t[min]]});
     }
 }
 
-// =====================
-// INSERTION SORT
-// =====================
-function insertionSteps(arr) {
-    let temp = [...arr];
-    steps = [];
-
-    for (let i = 1; i < temp.length; i++) {
-        let key = temp[i];
-        let j = i - 1;
-
-        steps.push({ array: [...temp], active: [i], type: "select", values: [key] });
-
-        while (j >= 0 && temp[j] > key) {
-
-            steps.push({ array: [...temp], active: [j, j + 1], type: "compare", values: [temp[j], key] });
-
-            temp[j + 1] = temp[j];
-
-            steps.push({ array: [...temp], active: [j, j + 1], type: "shift", values: [temp[j], key] });
-
+// ================= INSERTION =================
+function insertionSteps(arr){
+    let t=[...arr]; steps=[];
+    for(let i=1;i<t.length;i++){
+        let key=t[i],j=i-1;
+        while(j>=0 && t[j]>key){
+            steps.push({array:[...t],active:[j,j+1],type:"compare",values:[t[j],key]});
+            t[j+1]=t[j];
+            steps.push({array:[...t],active:[j,j+1],type:"shift",values:[t[j],key]});
             j--;
         }
-
-        temp[j + 1] = key;
-
-        steps.push({ array: [...temp], active: [j + 1], type: "insert", values: [key] });
+        t[j+1]=key;
+        steps.push({array:[...t],active:[j+1],type:"insert",values:[key]});
     }
 }
 
-// =====================
-// SET ALGORITHM
-// =====================
-function setAlgorithm(algo) {
-    currentAlgo = algo;
-    currentStep = 0;
+// ================= QUICK =================
+function quickSteps(arr){
+    steps=[]; let t=[...arr];
+    function qs(l,r){
+        if(l>=r) return;
+        let pivot=t[r],i=l;
+        for(let j=l;j<r;j++){
+            steps.push({array:[...t],active:[j,r],type:"compare",values:[t[j],pivot]});
+            if(t[j]<pivot){
+                [t[i],t[j]]=[t[j],t[i]];
+                steps.push({array:[...t],active:[i,j],type:"swap",values:[t[i],t[j]]});
+                i++;
+            }
+        }
+        [t[i],t[r]]=[t[r],t[i]];
+        qs(l,i-1); qs(i+1,r);
+    }
+    qs(0,t.length-1);
+}
 
-    if (algo === "bubble") bubbleSteps(array);
-    if (algo === "selection") selectionSteps(array);
-    if (algo === "insertion") insertionSteps(array);
+// ================= MERGE =================
+function mergeSteps(arr){
+    steps=[]; let t=[...arr];
+    function ms(l,r){
+        if(l>=r) return;
+        let m=(l+r)>>1;
+        ms(l,m); ms(m+1,r);
 
+        let left=t.slice(l,m+1),right=t.slice(m+1,r+1);
+        let i=0,j=0,k=l;
+
+        while(i<left.length && j<right.length){
+            steps.push({array:[...t],active:[k],type:"compare",values:[left[i],right[j]]});
+            t[k++]=left[i]<=right[j]?left[i++]:right[j++];
+            steps.push({array:[...t],active:[k-1],type:"swap"});
+        }
+        while(i<left.length) t[k++]=left[i++];
+        while(j<right.length) t[k++]=right[j++];
+    }
+    ms(0,t.length-1);
+}
+
+// ================= HEAP =================
+function heapSteps(arr){
+    steps=[]; let t=[...arr];
+    let n=t.length;
+
+    function heapify(n,i){
+        let l=2*i+1,r=2*i+2,largest=i;
+        if(l<n && t[l]>t[largest]) largest=l;
+        if(r<n && t[r]>t[largest]) largest=r;
+        if(largest!==i){
+            [t[i],t[largest]]=[t[largest],t[i]];
+            steps.push({array:[...t],active:[i,largest],type:"swap"});
+            heapify(n,largest);
+        }
+    }
+
+    for(let i=n/2-1;i>=0;i--) heapify(n,i);
+
+    for(let i=n-1;i>0;i--){
+        [t[0],t[i]]=[t[i],t[0]];
+        steps.push({array:[...t],active:[0,i],type:"swap"});
+        heapify(i,0);
+    }
+}
+
+// ================= SET =================
+function setAlgorithm(algo){
+    currentStep=0;
+
+    if(algo==="bubble") bubbleSteps(array);
+    if(algo==="selection") selectionSteps(array);
+    if(algo==="insertion") insertionSteps(array);
+    if(algo==="quick") quickSteps(array);
+    if(algo==="merge") mergeSteps(array);
+    if(algo==="heap") heapSteps(array);
+
+    updateAlgoInfo(algo);
     drawBars(steps[0]);
 }
 
-// =====================
-// CONTROLS
-// =====================
-function nextStep() {
-    if (currentStep < steps.length - 1) {
-        currentStep++;
-        drawBars(steps[currentStep]);
+// ================= INFO =================
+
+function updateAlgoInfo(algo) {
+    let el = document.getElementById("algoInfo");
+
+    if (algo === "bubble") {
+        el.innerHTML = `
+        <h3>🟢 Bubble Sort</h3>
+        <p><b>Idea:</b> Swap adjacent elements</p>
+        <p><b>Time:</b> Best O(n), Worst O(n²)</p>
+        <p>If no swaps occur in a pass, we can stop early </p>
+        <p><b>Space:</b> O(1)</p>
+        <p><b>Iterations:</b>n-1 passes</p>
+        <p><b>Use:</b> Small datasets</p>
+        <p><b>Interview:</b> Easy but inefficient</p>
+        `;
+    }
+
+    if (algo === "selection") {
+        el.innerHTML = `
+        <h3>🟡 Selection Sort</h3>
+        <p><b>Idea:</b> Find minimum and place</p>
+        <p><b>Time:</b> O(n²) always</p>
+        <p><b>Space:</b> O(1)</p>
+        <p><b>Iterations:</b> n selections</p>
+        <p><b>Use:</b> Memory limited systems</p>
+        <p><b>Interview:</b> Less swaps</p>
+        `;
+    }
+
+    if (algo === "insertion") {
+        el.innerHTML = `
+        <h3>🔵 Insertion Sort</h3>
+        <p><b>Idea:</b> Insert into sorted part</p>
+        <p><b>Time:</b> Best O(n), Worst O(n²)</p>
+        <p><b>Space:</b> O(1)</p>
+        <p><b>Iterations:</b> depends on shifts</p>
+        <p><b>Use:</b> Nearly sorted arrays</p>
+        <p><b>Interview:</b> Very important</p>
+        `;
+    }
+
+    if (algo === "quick") {
+        el.innerHTML = `
+        <h3>⚡ Quick Sort</h3>
+        <p><b>Idea:</b> Divide using pivot</p>
+        <p><b>Time:</b> Best O(n log n), Worst O(n²)</p>
+        <p><b>Space:</b> O(log n)</p>
+        <p><b>Iterations:</b> recursive</p>
+        <p><b>Use:</b> Fast in practice</p>
+        <p><b>Interview:</b> Most asked</p>
+        `;
+    }
+
+    if (algo === "merge") {
+        el.innerHTML = `
+        <h3>🔀 Merge Sort</h3>
+        <p><b>Idea:</b> Divide & merge</p>
+        <p><b>Time:</b> O(n log n)</p>
+        <p><b>Space:</b> O(n)</p>
+        <p><b>Iterations:</b> log n levels</p>
+        <p><b>Use:</b> Stable sorting</p>
+        <p><b>Interview:</b> Important concept</p>
+        `;
+    }
+
+    if (algo === "heap") {
+        el.innerHTML = `
+        <h3>🌳 Heap Sort</h3>
+        <p><b>Idea:</b> Use heap structure</p>
+        <p><b>Time:</b> O(n log n)</p>
+        <p><b>Space:</b> O(1)</p>
+        <p><b>Iterations:</b> heapify + extract</p>
+        <p><b>Use:</b> Priority queues</p>
+        <p><b>Interview:</b> Moderate difficulty</p>
+        `;
     }
 }
 
-function prevStep() {
-    if (currentStep > 0) {
-        currentStep--;
-        drawBars(steps[currentStep]);
-    }
-}
 
-function autoPlay() {
-    if (currentStep >= steps.length - 1) return;
-    nextStep();
-    setTimeout(autoPlay, speed);
-}
 
-function changeSpeed(val) {
-    speed = val;
-}
+// ================= CONTROLS =================
+function nextStep(){ if(currentStep<steps.length-1){currentStep++;drawBars(steps[currentStep]);}}
+function prevStep(){ if(currentStep>0){currentStep--;drawBars(steps[currentStep]);}}
+function autoPlay(){ if(currentStep<steps.length-1){nextStep();setTimeout(autoPlay,speed);} }
+function changeSpeed(v){ speed=v; }
 
-// =====================
-// INITIAL LOAD
-// =====================
 generateArray();
 
