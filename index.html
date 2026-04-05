@@ -3,76 +3,161 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Smart Sorting Visualizer</title>
+<title>🚀 Sorting Visualizer</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Orbitron:wght@500&display=swap" rel="stylesheet">
+
 
 <style>
+
+
+/* ===== BODY ===== */
 body {
   margin: 0;
-  background: #0f172a;
-  color: white;
-  font-family: 'Inter', sans-serif;
+  background: #000000;
+  color: #e5e7eb;
+  font-family: 'Poppins', sans-serif;
   text-align: center;
 }
 
+/* ===== TITLE ===== */
 h1 {
-  font-family: 'Orbitron';
+  font-family: 'Orbitron', sans-serif;
   color: #38bdf8;
+  text-shadow: 0 0 10px #38bdf8, 0 0 25px #38bdf8;
+  letter-spacing: 1px;
+  margin-top: 15px;
 }
 
+/* ===== BUTTONS ===== */
 button {
-  padding: 10px;
-  margin: 5px;
-  border-radius: 8px;
-  border: none;
-  background: #1e293b;
-  color: white;
+  padding: 10px 16px;
+  margin: 6px;
+  border-radius: 10px;
+  border: 1px solid #38bdf8;
+  background: transparent;
+  color: #38bdf8;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
   cursor: pointer;
+  transition: all 0.3s ease;
 }
 
 button:hover {
   background: #38bdf8;
   color: black;
+  box-shadow: 0 0 15px #38bdf8;
+  transform: scale(1.05);
 }
 
+/* ===== MAIN LAYOUT ===== */
 .main {
   display: flex;
   justify-content: center;
-  gap: 20px;
+  gap: 30px;
   margin-top: 20px;
 }
 
+/* ===== BARS CONTAINER ===== */
 #bars {
   display: flex;
   align-items: flex-end;
-  height: 300px;
-  background: #020617;
+  height: 320px;
+  width: 420px;
+  background: #050505;
+  border-radius: 12px;
   padding: 10px;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
 }
 
+/* ===== BAR ===== */
 .bar {
   width: 35px;
   margin: 4px;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  border-radius: 5px;
-  font-size: 12px;
-  transition: 0.3s;
+  border-radius: 6px;
+  position: relative;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
 }
 
+/* ===== BAR HOVER ===== */
+.bar:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 18px #38bdf8;
+}
+
+/* ===== LABEL (NUMBER) ===== */
+.bar-label {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  color: #ffffff;
+
+  background: rgba(0, 0, 0, 0.85);
+  padding: 3px 6px;
+  border-radius: 6px;
+
+  text-shadow: 0 0 5px #38bdf8, 0 0 10px #38bdf8;
+}
+
+/* ===== SIDE PANEL ===== */
 #sidePanel {
   width: 260px;
-  background: #1e293b;
+  background: #0a0a0a;
   padding: 15px;
-  border-radius: 10px;
+  border-radius: 12px;
   text-align: left;
+
+  border: 1px solid #1e293b;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.15);
 }
 
-#explanation {
-  margin-top: 10px;
+/* ===== PANEL HEADINGS ===== */
+#sidePanel h3 {
+  color: #38bdf8;
+  font-family: 'Orbitron', sans-serif;
+  margin-bottom: 8px;
 }
+
+/* ===== TEXT CONTENT ===== */
+#algoInfo, #explanation {
+  font-size: 14px;
+  color: #cbd5f5;
+  line-height: 1.5;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ===== STEP COUNT ===== */
+#stepCount {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+/* ===== SLIDER ===== */
+input[type="range"] {
+  width: 200px;
+  margin-top: 10px;
+  accent-color: #38bdf8;
+}
+
+/* ===== ANIMATION GLOW ===== */
+@keyframes glow {
+  0% { box-shadow: 0 0 5px #38bdf8; }
+  50% { box-shadow: 0 0 20px #38bdf8; }
+  100% { box-shadow: 0 0 5px #38bdf8; }
+}
+
+.active-bar {
+  animation: glow 1s infinite;
+}
+
+
 </style>
 </head>
 
@@ -80,7 +165,6 @@ button:hover {
 
 <h1>🚀 Sorting Visualizer</h1>
 
-<!-- Buttons -->
 <div>
 <button onclick="setAlgorithm('bubble')">Bubble</button>
 <button onclick="setAlgorithm('selection')">Selection</button>
@@ -88,11 +172,9 @@ button:hover {
 <button onclick="setAlgorithm('quick')">Quick</button>
 <button onclick="setAlgorithm('merge')">Merge</button>
 <button onclick="setAlgorithm('heap')">Heap</button>
-
-<button onclick="generateArray()">🎲 New Array</button>
+<button onclick="generateArray()">🎲 New</button>
 </div>
 
-<!-- Controls -->
 <div>
 <button onclick="prevStep()">⏮</button>
 <button onclick="nextStep()">▶</button>
@@ -100,21 +182,21 @@ button:hover {
 </div>
 
 Speed:
-<input type="range" min="100" max="1000" value="500" onchange="changeSpeed(this.value)">
+<input type="range" min="100" max="1000" value="500" onchange="speed=this.value">
 
 <div class="main">
 
-  <div id="bars"></div>
+<div id="bars"></div>
 
-  <div id="sidePanel">
-    <h3>📘 Algorithm Info</h3>
-    <div id="algoInfo">Select algorithm</div>
+<div id="sidePanel">
+<h3>📘 Algorithm Info</h3>
+<div id="algoInfo"></div>
 
-    <h3>🧠 Step Explanation</h3>
-    <div id="explanation"></div>
+<h3>🧠 Step</h3>
+<div id="explanation"></div>
 
-    <div id="stepCount"></div>
-  </div>
+<div id="stepCount"></div>
+</div>
 
 </div>
 
