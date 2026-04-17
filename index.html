@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>🚀 SmartSort Arena</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Orbitron:wght@500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ===== BODY ===== */
+        body {
+            margin: 0;
+            background: #000;
+            color: #e5e7eb;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+        }
+
+        /* ===== TITLE ===== */
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: #38bdf8;
+            text-shadow: 0 0 10px #38bdf8, 0 0 25px #38bdf8;
+        }
+
+        /* ===== BUTTONS ===== */
+        button {
+            padding: 10px 14px;
+            margin: 5px;
+            border-radius: 10px;
+            border: 1px solid #38bdf8;
+            background: transparent;
+            color: #38bdf8;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #38bdf8;
+            color: black;
+            box-shadow: 0 0 10px #38bdf8;
+        }
+
+        /* ===== LAYOUT ===== */
+        .main {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        /* ===== BARS ===== */
+        #bars {
+            display: flex;
+            align-items: flex-end;
+            height: 320px;
+            width: 420px;
+            background: #050505;
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .bar {
+            width: 35px;
+            margin: 4px;
+            border-radius: 6px;
+            position: relative;
+        }
+
+        .bar-label {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+            color: white;
+            background: black;
+            padding: 2px 5px;
+            border-radius: 5px;
+        }
+
+        /* ===== SIDE PANEL ===== */
+        #sidePanel {
+            width: 260px;
+            background: #0a0a0a;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        #sidePanel h3 {
+            color: #38bdf8;
+        }
+
+        /* ===== TEXT ===== */
+        #algoInfo,
+        #explanation {
+            font-size: 14px;
+            color: #cbd5f5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🚀 SmartSort Arena</h1>
+
+    <div>
+        <button onclick="setAlgorithm('bubble')">Bubble</button>
+        <button onclick="setAlgorithm('selection')">Selection</button>
+        <button onclick="setAlgorithm('insertion')">Insertion</button>
+        <button onclick="generateArray()">🎲 New</button>
+    </div>
+
+    <div>
+        <button onclick="setOrder('asc')">⬆ Asc</button>
+        <button onclick="setOrder('desc')">⬇ Desc</button>
+    </div>
+
+    <div>
+        <button onclick="prevStep()">⏮</button>
+        <button onclick="nextStep()">▶</button>
+        <button onclick="autoPlay()">⚡</button>
+    </div>
+
+    Speed:
+    <input type="range" min="100" max="1000" value="500" onchange="speed=this.value">
+
+    <div class="main">
+
+        <div id="bars"></div>
+
+        <div id="sidePanel">
+            <h3>📘 Algorithm Info</h3>
+            <div id="algoInfo"></div>
+
+            <h3>🧠 Step</h3>
+            <div id="explanation"></div>
+
+            <div id="stepCount"></div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
