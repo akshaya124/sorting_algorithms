@@ -1,4 +1,3 @@
-
 let array = [], steps = [], currentStep = 0, speed = 500, order = "asc";
 
 // ===== ARRAY =====
@@ -61,14 +60,42 @@ function explain(s) {
 function updateAlgoInfo(algo) {
     let el = document.getElementById("algoInfo");
 
-    if (algo === "bubble")
-        el.innerHTML = "Bubble Sort → O(n²), n-1 passes";
+    if (algo === "bubble") {
+        el.innerHTML = `
+        <h3>🟢 Bubble Sort</h3>
+        <p><b>Idea:</b> Swap adjacent elements</p>
+        <p><b>Time:</b> Best O(n), Worst O(n²)</p>
+        <p><b>Space:</b> O(1)</p>
+        <p><b>Iterations:</b> n - 1 passes</p>
+        <p><b>Use:</b> Small datasets</p>
+        <p><b>Interview:</b> Easy but inefficient</p>
+        `;
+    }
 
-    if (algo === "selection")
-        el.innerHTML = "Selection Sort → O(n²), less swaps";
+    if (algo === "selection") {
+        el.innerHTML = `
+        <h3>🟡 Selection Sort</h3>
+        <p><b>Idea:</b> Find minimum and place</p>
+        <p><b>Time:</b> O(n²) always</p>
+        <p><b>Space:</b> O(1)</p>
+        <p><b>Iterations:</b> n selections</p>
+        <p><b>Use:</b> Memory limited systems</p>
+        <p><b>Interview:</b> Less swaps</p>
+        `;
+    }
 
-    if (algo === "insertion")
-        el.innerHTML = "Insertion Sort → Best O(n)";
+    if (algo === "insertion") {
+        el.innerHTML = `
+        <h3>🔵 Insertion Sort</h3>
+        <p><b>Idea:</b> Insert into sorted part</p>
+        <p><b>Time:</b> Best O(n), Worst O(n²)</p>
+        <p><b>Space:</b> O(1)</p>
+        <p><b>Iterations:</b> depends on shifts</p>
+        <p><b>Use:</b> Nearly sorted arrays</p>
+        <p><b>Interview:</b> Very important</p>
+        `;
+    }
+
 }
 
 // ===== SORTS =====
@@ -228,4 +255,3 @@ function autoPlay() {
 
 // ===== INIT =====
 generateArray();
-
